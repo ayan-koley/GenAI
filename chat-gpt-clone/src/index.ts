@@ -5,6 +5,7 @@ import app from './app.js';
 
 const PORT = process.env.PORT || 3000;
 
+// listen for incoming requests on the specified port
 app.listen(PORT, () => {
   console.log(`Server is running on port http://localhost:${PORT}`);
 })
