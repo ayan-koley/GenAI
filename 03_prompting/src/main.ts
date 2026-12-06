@@ -7,8 +7,12 @@ export const openai = new OpenAI({
 })
 
 // PROPMPTING
-// ZERO-SHOT PROMPTING - The model is given a task without any examples or context.
-const SYSTEM_PROMPT_ZERO: string = "you are a coding assistence and you only help to write code, you never answer any other questions, if question is not related to coding, you will answer with 'I am sorry."
+// ZERO-SHOT PROMPTING - No example input-output pairs are provided..
+const SYSTEM_PROMPT_ZERO: string = `
+   You are a sentiment analysis assistant.
+   Classify text into one of three categories: 
+   positive, negative or natural tone
+`
 
 // FEW-SHOT PROMPTING - The model is given a task along with a few examples or context to help it understand the task better.
 const SYSTEM_PROMPT_FEW: string = `you are a coding assistence and you only help to write code, you never answer any other questions, if question is nt related to coding, you will answer with 'I am sorry.'
