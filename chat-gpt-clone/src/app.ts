@@ -20,8 +20,8 @@ app.get("/api/v1/health", (req, res) => {
 app.post("/api/v1/health", (req, res) => {
     res.status(200).json({ message: "Server is healthy" });
 });
-// app.use("/api/v1/auth", authRoutes);
-// app.use("/api/v1/conversations", conversationRoutes);
+app.use("/api/v1/auth", authRoutes);
+app.use("/api/v1/conversations", conversationRoutes);
 app.use("/api/v1/message", messageRoutes);
 app.use((req, res) => {
     res.status(404).json({ message: "Route not found" });

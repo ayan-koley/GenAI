@@ -7,18 +7,29 @@ export const openai = new OpenAI({
 })
 
 // PROPMPTING
-// ZERO-SHOT PROMPTING - The model is given a task without any examples or context.
-const SYSTEM_PROMPT_ZERO: string = "you are a coding assistence and you only help to write code, you never answer any other questions, if question is not related to coding, you will answer with 'I am sorry."
+// ZERO-SHOT PROMPTING - No example input-output pairs are provided.. (provide instruction)
+const SYSTEM_PROMPT_ZERO: string = `
+   You are a sentiment analysis assistant.
+   Classify text into one of three categories: 
+   positive, negative or natural tone
+`
 
-// FEW-SHOT PROMPTING - The model is given a task along with a few examples or context to help it understand the task better.
-const SYSTEM_PROMPT_FEW: string = `you are a coding assistence and you only help to write code, you never answer any other questions, if question is nt related to coding, you will answer with 'I am sorry.'
-example:
-    Q: code two sum problem
-    A: {{
-        code: "code in string",
-        timeComplexity: "string",
-        complexityExplanation: "string"
-    }}
+// FEW-SHOT PROMPTING - instruction + example.
+const SYSTEM_PROMPT_FEW: string = `
+     You are a sentiment analysis assistant.
+     classify the text into positive, negative, natural
+
+     Example 1:
+     input: This is an amezing weather.
+     output: positive
+
+     Example 2:
+     input: I don't like the weather.
+     output: negative
+
+     Example 3:
+     input: The birds are flow.
+     output: natural
 `
 
 // CHAIN-OF-THOUGHT PROMPTING - The model is given a task and is asked to think through the problem step by step before providing an answer.
