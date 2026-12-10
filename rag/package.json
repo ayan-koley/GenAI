@@ -4,9 +4,8 @@
   "description": "",
   "main": "index.js",
   "scripts": {
-    "build": "npx tsc -b",
-    "indexing": "node dist/index.js",
-    "query": "node dist/query.js"
+    "insert": "npx tsc -b && node dist/insert.js",
+    "retrieve": "npx tsc -b && node dist/retrieve.js"
   },
   "keywords": [],
   "author": "",
