@@ -4,7 +4,9 @@
   "description": "",
   "main": "index.js",
   "scripts": {
-    "test": "echo \"Error: no test specified\" && exit 1"
+    "build": "tsc --project tsconfig.json",
+    "ingest:pdf": "npm run build && node --env-file=.env dist/modules/pipelines/pdf-ingestion.pipeline.js",
+    "dev": "npm run build && node --env-file=.env dist/modules/pipelines/multi-query.pipeline.js"
   },
   "keywords": [],
   "author": "",
@@ -12,10 +14,18 @@
   "type": "module",
   "devDependencies": {
     "@types/node": "^26.6.12",
+    "dotenv": "^16.6.1",
     "typescript": "^7.0.2"
   },
   "dependencies": {
+    "@google/genai": "^3.9.0",
+    "@langchain/community": "^1.1.29",
+    "@langchain/core": "^1.5.4",
+    "@langchain/textsplitters": "^1.0.2",
+    "@pinecone-database/pinecone": "^10.0.0",
     "groq-sdk": "^1.6.0",
+    "pdf-parse": "^2.4.5",
+    "pdfjs-dist": "^6.5.438",
     "zod": "^4.6.7"
   }
 }
